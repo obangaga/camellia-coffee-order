@@ -2,677 +2,236 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Camellia Coffee Shop</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Camellia Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fff9f2;
-    --espresso: #2c1a0e;
-    --mocha: #5c3317;
-    --caramel: #c07c3a;
-    --latte: #d4a96a;
-    --foam: #f3e4c6;
-    --shadow: rgba(44,26,14,0.12);
-  }
+:root{
+  --bg:#ffffff; --soft:#f4f5f3; --line:#e8e9e6; --ink:#161816; --mute:#7b7f78;
+  --accent:#1f5c43; --accent-ink:#ffffff; --hot:#c4432b; --ice:#2563a8;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+  max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;font-size:15px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 0;border-bottom:1px solid var(--line)}
+.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.top p{font-size:12px;color:var(--mute);margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 16px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:600;color:var(--mute);transition:.15s}
+.chip.on{background:var(--ink);color:#fff}
 
-  body {
-    background: var(--cream);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--espresso);
-    min-height: 100vh;
-  }
+/* list */
+.list{padding:4px 20px}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.name{font-weight:600;font-size:15px}
+.price{font-size:14px;color:var(--mute);white-space:nowrap}
+.opts{display:flex;gap:8px;margin-top:12px}
+.opt{flex:1;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 6px 0 12px;
+  border-radius:12px;background:var(--soft);font-size:13px;font-weight:600;transition:.15s}
+.opt.on.hot{background:#fbece8;color:var(--hot)}
+.opt.on.ice{background:#e7f0fa;color:var(--ice)}
+.step{display:flex;align-items:center;gap:2px}
+.step b{min-width:20px;text-align:center;font-size:14px}
+.sb{width:30px;height:30px;border-radius:9px;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
-  /* HEADER */
-  header {
-    background: var(--espresso);
-    padding: 28px 24px 24px;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  }
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:480px;margin:0 auto;
+  padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0))}
+.cta{width:100%;height:56px;border-radius:16px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:700;transition:.2s}
+.cta.off{background:var(--soft);color:var(--mute);justify-content:center;font-weight:600}
+.cta:active{transform:scale(.98)}
 
-  .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .logo-icon { font-size: 28px; }
-
-  header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--latte);
-    letter-spacing: 0.5px;
-  }
-
-  header p {
-    color: rgba(212,169,106,0.6);
-    font-size: 12px;
-    font-weight: 300;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-
-  /* CUSTOMER NAME INPUT */
-  .customer-bar {
-    background: var(--foam);
-    border-bottom: 1px solid rgba(192,124,58,0.2);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .customer-bar label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--mocha);
-    white-space: nowrap;
-  }
-
-  .customer-bar input {
-    flex: 1;
-    border: 1.5px solid var(--latte);
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    background: white;
-    color: var(--espresso);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .customer-bar input:focus { border-color: var(--caramel); }
-
-  /* TAB NAV */
-  .tab-nav {
-    display: flex;
-    overflow-x: auto;
-    gap: 0;
-    background: var(--espresso);
-    padding: 0 16px;
-    scrollbar-width: none;
-  }
-  .tab-nav::-webkit-scrollbar { display: none; }
-
-  .tab-btn {
-    flex-shrink: 0;
-    background: none;
-    border: none;
-    color: rgba(212,169,106,0.55);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 12px 18px;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all 0.2s;
-  }
-  .tab-btn.active {
-    color: var(--latte);
-    border-bottom-color: var(--caramel);
-  }
-
-  /* MAIN CONTENT */
-  main { padding: 20px 16px 180px; max-width: 480px; margin: 0 auto; }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: var(--mocha);
-    margin: 8px 0 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--latte), transparent);
-    opacity: 0.4;
-  }
-
-  .menu-grid { display: flex; flex-direction: column; gap: 10px; }
-
-  .menu-card {
-    background: white;
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 2px 8px var(--shadow);
-    transition: transform 0.15s, box-shadow 0.15s;
-    cursor: pointer;
-    border: 1.5px solid transparent;
-  }
-  .menu-card:active { transform: scale(0.98); }
-  .menu-card.selected {
-    border-color: var(--caramel);
-    background: #fff8ef;
-  }
-
-  .menu-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: var(--foam);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-
-  .menu-info { flex: 1; min-width: 0; }
-  .menu-name {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--espresso);
-    margin-bottom: 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .menu-sub {
-    font-size: 11px;
-    color: var(--caramel);
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .badge {
-    background: var(--foam);
-    color: var(--mocha);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: 10px;
-    font-weight: 500;
-  }
-
-  .menu-price {
-    font-family: 'Playfair Display', serif;
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--caramel);
-    flex-shrink: 0;
-  }
-
-  .qty-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .qty-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    background: var(--foam);
-    color: var(--espresso);
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s;
-    line-height: 1;
-  }
-  .qty-btn:active { background: var(--latte); }
-  .qty-btn.plus { background: var(--caramel); color: white; }
-  .qty-num {
-    font-size: 14px;
-    font-weight: 600;
-    min-width: 18px;
-    text-align: center;
-    color: var(--espresso);
-  }
-
-  /* TEMP SELECTOR */
-  .temp-row {
-    display: flex;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--foam);
-    gap: 8px;
-  }
-  .temp-block {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-    background: var(--cream);
-    border: 1.5px solid var(--foam);
-    border-radius: 10px;
-    padding: 7px 6px;
-    transition: all 0.15s;
-  }
-  .temp-block.active-hot { border-color: #e55; background: #fff0f0; }
-  .temp-block.active-ice { border-color: #5ae; background: #f0f8ff; }
-  .temp-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--mocha);
-  }
-  .temp-block.active-hot .temp-label { color: #c33; }
-  .temp-block.active-ice .temp-label { color: #247; }
-  .temp-qty {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .temp-btn-sm {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: none;
-    background: var(--foam);
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    line-height: 1;
-    color: var(--espresso);
-    transition: background 0.12s;
-  }
-  .temp-btn-sm.add { background: var(--caramel); color: white; }
-  .temp-btn-sm:active { opacity: 0.7; }
-  .temp-qty-num {
-    font-size: 13px;
-    font-weight: 700;
-    min-width: 16px;
-    text-align: center;
-    color: var(--espresso);
-  }
-
-  /* CART */
-  .cart-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0; right: 0;
-    background: white;
-    border-top: 1px solid var(--foam);
-    padding: 16px 20px;
-    max-width: 480px;
-    margin: 0 auto;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    box-shadow: 0 -8px 30px rgba(44,26,14,0.12);
-    z-index: 200;
-  }
-
-  .cart-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .cart-count { font-size: 13px; color: var(--mocha); }
-  .cart-count span { font-weight: 700; color: var(--caramel); }
-  .cart-total {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--espresso);
-  }
-
-  .order-btn {
-    width: 100%;
-    padding: 15px;
-    background: #25D366;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: background 0.2s, transform 0.1s;
-    letter-spacing: 0.3px;
-  }
-  .order-btn:active { transform: scale(0.98); }
-  .order-btn:hover { background: #1ebe5a; }
-  .order-btn:disabled { background: #ccc; cursor: not-allowed; }
-  .order-btn svg { width: 20px; height: 20px; fill: white; }
-
-  .cart-empty {
-    text-align: center;
-    color: rgba(92,51,23,0.35);
-    font-size: 13px;
-    padding: 4px 0 2px;
-  }
-
-  .note-input {
-    width: 100%;
-    border: 1.5px solid var(--foam);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: var(--espresso);
-    background: var(--cream);
-    outline: none;
-    resize: none;
-    margin-bottom: 10px;
-    transition: border-color 0.2s;
-  }
-  .note-input:focus { border-color: var(--latte); }
-
-  /* SUCCESS TOAST */
-  .toast {
-    position: fixed;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-20px);
-    background: var(--espresso);
-    color: var(--latte);
-    padding: 12px 24px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s;
-    z-index: 999;
-    white-space: nowrap;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .hidden { display: none; }
+/* sheet */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;
+  max-height:88vh;overflow-y:auto;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 20px);
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 16px}
+.sheet h2{font-size:18px;font-weight:800;margin-bottom:8px}
+.ci{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.ci small{color:var(--mute);font-size:12px;display:block;margin-top:2px}
+.ci span:last-child{white-space:nowrap;font-weight:600}
+.total{display:flex;justify-content:space-between;padding:14px 0;font-weight:800;font-size:16px}
+.f{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;background:#fff;outline:none;margin-bottom:10px;resize:none}
+.f:focus{border-color:var(--accent)}
+.f.err{border-color:var(--hot)}
+.send{width:100%;height:54px;border-radius:16px;background:#25D366;color:#fff;font-weight:700;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px}
+.send:active{transform:scale(.98)}
+.clear{display:block;margin:12px auto 0;font-size:13px;color:var(--mute);font-weight:500}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-wrap">
-    <span class="logo-icon">☕</span>
-    <div>
-      <h1>Camellia Coffee</h1>
-      <p>RSI HARAPAN ANDA | JL Ababil no 42 | Tegal Barat</p>
-    </div>
-  </div>
+<header class="top">
+  <h1>Camellia Coffee</h1>
+  <p>RSI Harapan Anda · Jl Ababil no 42, Tegal Barat</p>
+  <nav class="chips" id="chips"></nav>
 </header>
 
-<div class="customer-bar" style="flex-direction:column;align-items:stretch;gap:10px;">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <label style="font-size:13px;font-weight:500;color:var(--mocha);white-space:nowrap;">👤 Nama:</label>
-    <input type="text" id="customerName" placeholder="Masukkan nama kamu..." autocomplete="off">
-  </div>
-  <div style="display:flex;align-items:flex-start;gap:12px;">
-    <label style="font-size:13px;font-weight:500;color:var(--mocha);white-space:nowrap;padding-top:8px;">📍 Alamat:</label>
-    <textarea id="customerAddress" rows="2" placeholder="(opsional) Kosongkan saja jika anda minun di tempat ..." style="flex:1;border:1.5px solid var(--latte);border-radius:8px;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:13px;background:white;color:var(--espresso);outline:none;resize:none;transition:border-color 0.2s;"></textarea>
-  </div>
-</div>
+<main class="list" id="list"></main>
 
-<div class="tab-nav" id="tabNav"></div>
+<div class="bar"><button class="cta off" id="cta">Pilih menu dulu</button></div>
 
-<main id="menuContainer"></main>
-
-<div class="cart-bar" id="cartBar">
-  <div id="cartContent">
-    <p class="cart-empty" id="emptyMsg">🛒 Belum ada pesanan. Pilih menu dulu yuk!</p>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div class="dim" id="dim"></div>
+<section class="sheet" id="sheet" aria-label="Pesanan">
+  <div class="grab"></div>
+  <h2>Pesanan kamu</h2>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <input class="f" id="name" placeholder="Nama" autocomplete="off">
+  <textarea class="f" id="addr" rows="2" placeholder="Alamat (kosongkan jika minum di tempat)"></textarea>
+  <input class="f" id="note" placeholder="Catatan (opsional)" autocomplete="off">
+  <button class="send" id="send">Kirim via WhatsApp</button>
+  <button class="clear" id="clear">Kosongkan pesanan</button>
+</section>
 
 <script>
-const WHATSAPP_NUMBER = "6281329170500"; // ← GANTI NOMOR WA TOKO
+const WA = "6281329170500"; // nomor WhatsApp toko
 
-const menu = [
-  { id: 1,  cat: "ESPRESSO BASED", name: "Camelliano",           price: 24500, temp: "both", icon: "☕" },
-  { id: 2,  cat: "ESPRESSO BASED", name: "Camelliano Rempah",    price: 26500, temp: "hot",  icon: "🌶️" },
-  { id: 3,  cat: "ESPRESSO BASED", name: "Cafe Latte",           price: 24500, temp: "both", icon: "☕" },
-  { id: 4,  cat: "ESPRESSO BASED", name: "Espresso",             price: 15500, temp: "hot",  icon: "⚡" },
-  { id: 5,  cat: "ESPRESSO BASED", name: "Americano",            price: 20000, temp: "both", icon: "☕" },
-  { id: 6,  cat: "ESPRESSO BASED", name: "Mocha Latte",          price: 24500, temp: "both", icon: "🍫" },
-  { id: 7,  cat: "ESPRESSO BASED", name: "Caramel Machiato",     price: 26500, temp: "both", icon: "🍮" },
-  { id: 8,  cat: "ESPRESSO BASED", name: "Vanilla Latte",        price: 26500, temp: "both", icon: "🌿" },
-  { id: 9,  cat: "ESPRESSO BASED", name: "Kopi Susu Klasik",     price: 26500, temp: "both", icon: "🥛" },
-  { id: 10, cat: "ESPRESSO BASED", name: "Kopi Pandan Latte",    price: 24500, temp: "both", icon: "🌿" },
-  { id: 11, cat: "ESPRESSO BASED", name: "Kopi Kurma 250ml",     price: 27500, temp: "ice",  icon: "🌴" },
-  { id: 12, cat: "ESPRESSO BASED", name: "Kopi Kurma 500ml",     price: 50000, temp: "ice",  icon: "🌴" },
-  { id: 13, cat: "ESPRESSO BASED", name: "Banana Latte",         price: 26500, temp: "both", icon: "🍌" },
-  { id: 14, cat: "ESPRESSO BASED", name: "Butterscotch Latte",   price: 26500, temp: "both", icon: "🍬" },
-  { id: 15, cat: "ESPRESSO BASED", name: "Spanish Latte",        price: 26500, temp: "both", icon: "☕" },
-  { id: 16, cat: "ESPRESSO BASED", name: "Lemon Coffee",         price: 24500, temp: "ice",  icon: "🍋" },
-  { id: 17, cat: "MANUAL BREWING", name: "V60",                  price: 24500, temp: "hot",  icon: "☕" },
-  { id: 18, cat: "MANUAL BREWING", name: "Japanese",             price: 26500, temp: "ice",  icon: "🧊" },
-  { id: 19, cat: "MANUAL BREWING", name: "Japanese Coffee Lemon",price: 26500, temp: "ice",  icon: "🍋" },
-  { id: 20, cat: "MANUAL BREWING", name: "Vietnam Drip",         price: 20000, temp: "both", icon: "🇻🇳" },
-  { id: 21, cat: "MANUAL BREWING", name: "Tubruk",               price: 20000, temp: "hot",  icon: "☕" },
-  { id: 22, cat: "NON COFFEE",     name: "Chocolate",            price: 24500, temp: "both", icon: "🍫" },
-  { id: 23, cat: "NON COFFEE",     name: "Chocolate Mint",       price: 26500, temp: "both", icon: "🌿" },
-  { id: 24, cat: "NON COFFEE",     name: "Red Velvet",           price: 24500, temp: "both", icon: "❤️" },
-  { id: 25, cat: "NON COFFEE",     name: "Matcha Latte",         price: 24500, temp: "both", icon: "🍵" },
-  { id: 26, cat: "NON COFFEE",     name: "Taro",                 price: 24500, temp: "both", icon: "🟣" },
-  { id: 27, cat: "NON COFFEE",     name: "Strawberry Mint Tea",  price: 24500, temp: "ice",  icon: "🍓" },
-  { id: 28, cat: "NON COFFEE",     name: "Leci Mint Tea",        price: 24500, temp: "ice",  icon: "🫒" },
-  { id: 29, cat: "NON COFFEE",     name: "Peach Mint Tea",       price: 24500, temp: "ice",  icon: "🍑" },
-];
+// [id, kategori, nama, harga, suhu]
+const M = [
+  [1,"Espresso","Camelliano",24500,"both"],
+  [2,"Espresso","Camelliano Rempah",26500,"hot"],
+  [3,"Espresso","Cafe Latte",24500,"both"],
+  [4,"Espresso","Espresso",15500,"hot"],
+  [5,"Espresso","Americano",20000,"both"],
+  [6,"Espresso","Mocha Latte",24500,"both"],
+  [7,"Espresso","Caramel Machiato",26500,"both"],
+  [8,"Espresso","Vanilla Latte",26500,"both"],
+  [9,"Espresso","Kopi Susu Klasik",26500,"both"],
+  [10,"Espresso","Kopi Pandan Latte",24500,"both"],
+  [11,"Espresso","Kopi Kurma 250ml",27500,"ice"],
+  [12,"Espresso","Kopi Kurma 500ml",50000,"ice"],
+  [13,"Espresso","Banana Latte",26500,"both"],
+  [14,"Espresso","Butterscotch Latte",26500,"both"],
+  [15,"Espresso","Spanish Latte",26500,"both"],
+  [16,"Espresso","Lemon Coffee",24500,"ice"],
+  [17,"Manual Brew","V60",24500,"hot"],
+  [18,"Manual Brew","Japanese",26500,"ice"],
+  [19,"Manual Brew","Japanese Coffee Lemon",26500,"ice"],
+  [20,"Manual Brew","Vietnam Drip",20000,"both"],
+  [21,"Manual Brew","Tubruk",20000,"hot"],
+  [22,"Non Coffee","Chocolate",24500,"both"],
+  [23,"Non Coffee","Chocolate Mint",26500,"both"],
+  [24,"Non Coffee","Red Velvet",24500,"both"],
+  [25,"Non Coffee","Matcha Latte",24500,"both"],
+  [26,"Non Coffee","Taro",24500,"both"],
+  [27,"Non Coffee","Strawberry Mint Tea",24500,"ice"],
+  [28,"Non Coffee","Leci Mint Tea",24500,"ice"],
+  [29,"Non Coffee","Peach Mint Tea",24500,"ice"]
+].map(([id,cat,name,price,temp])=>({id,cat,name,price,temp}));
 
-const catLabels = {
-  "ESPRESSO BASED": "☕ Espresso Based",
-  "MANUAL BREWING": "🫗 Manual Brewing",
-  "NON COFFEE": "🍵 Non Coffee"
-};
+const cats = [...new Set(M.map(m=>m.cat))];
+let tab = cats[0];
+let cart = {}; // "id_Hot" -> qty
 
-// cart key = "itemId_temp" e.g. "5_Hot", "5_Ice", "4_Hot"
-// For fixed-temp items key = "itemId_Hot" or "itemId_Ice"
-let cart = {}; // key -> { item, qty, temp }
-let activeTab = "ESPRESSO BASED";
+const $ = id => document.getElementById(id);
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+const key = (id,t) => id + "_" + t;
 
-const categories = [...new Set(menu.map(m => m.cat))];
+function renderChips(){
+  $("chips").innerHTML = cats.map(c=>`<button class="chip ${c===tab?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
 
-const tabNav = document.getElementById("tabNav");
-categories.forEach(cat => {
-  const btn = document.createElement("button");
-  btn.className = "tab-btn" + (cat === activeTab ? " active" : "");
-  btn.textContent = catLabels[cat];
-  btn.onclick = () => switchTab(cat);
-  tabNav.appendChild(btn);
+function opt(item,t){
+  const q = cart[key(item.id,t)] || 0;
+  const cls = t==="Hot" ? "hot" : "ice";
+  const label = t==="Hot" ? "Hot" : "Ice";
+  return `<div class="opt ${cls} ${q?"on":""}">
+    <span>${label}</span>
+    <div class="step">
+      ${q?`<button class="sb" data-id="${item.id}" data-t="${t}" data-d="-1" aria-label="Kurangi ${label}">−</button><b>${q}</b>`:""}
+      <button class="sb" data-id="${item.id}" data-t="${t}" data-d="1" aria-label="Tambah ${label}">+</button>
+    </div></div>`;
+}
+
+function renderList(){
+  $("list").innerHTML = M.filter(m=>m.cat===tab).map(m=>{
+    const temps = m.temp==="both" ? ["Hot","Ice"] : [m.temp==="hot"?"Hot":"Ice"];
+    return `<div class="row">
+      <div class="head"><div class="name">${m.name}</div><div class="price">${rp(m.price)}</div></div>
+      <div class="opts">${temps.map(t=>opt(m,t)).join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+function lines(){
+  return Object.keys(cart).map(k=>{
+    const [id,t] = k.split("_");
+    const item = M.find(m=>m.id==id);
+    return {item, t, q:cart[k]};
+  });
+}
+const total = () => lines().reduce((s,l)=>s+l.item.price*l.q,0);
+const count = () => lines().reduce((s,l)=>s+l.q,0);
+
+function renderBar(){
+  const n = count();
+  const b = $("cta");
+  if(!n){ b.className="cta off"; b.innerHTML="Pilih menu dulu"; return; }
+  b.className="cta";
+  b.innerHTML=`<span>${n} item</span><span>Lihat pesanan · ${rp(total())}</span>`;
+}
+
+function renderSheet(){
+  $("items").innerHTML = lines().map(l=>`<div class="ci"><span>${l.item.name}<small>${l.t} · ${l.q} × ${rp(l.item.price)}</small></span><span>${rp(l.item.price*l.q)}</span></div>`).join("");
+  $("total").textContent = rp(total());
+}
+
+function refresh(){ renderList(); renderBar(); if(sheetOpen()) renderSheet(); }
+const sheetOpen = () => $("sheet").classList.contains("on");
+function openSheet(on){
+  if(on) renderSheet();
+  $("sheet").classList.toggle("on",on);
+  $("dim").classList.toggle("on",on);
+}
+
+document.addEventListener("click",e=>{
+  const c = e.target.closest(".chip");
+  if(c){ tab=c.dataset.c; renderChips(); renderList(); window.scrollTo({top:0}); return; }
+  const s = e.target.closest(".sb");
+  if(s){
+    const k = key(s.dataset.id,s.dataset.t);
+    const q = (cart[k]||0) + Number(s.dataset.d);
+    if(q<=0) delete cart[k]; else cart[k]=q;
+    refresh();
+  }
 });
 
-function switchTab(cat) {
-  activeTab = cat;
-  document.querySelectorAll(".tab-btn").forEach((b, i) => {
-    b.classList.toggle("active", categories[i] === cat);
-  });
-  renderMenu();
-}
+$("cta").onclick = () => { if(count()) openSheet(true); };
+$("dim").onclick = () => openSheet(false);
+$("clear").onclick = () => { cart={}; openSheet(false); refresh(); };
 
-function formatRp(n) {
-  return "Rp " + n.toLocaleString("id-ID");
-}
+$("send").onclick = () => {
+  const name = $("name").value.trim();
+  if(!name){ $("name").classList.add("err"); $("name").focus(); return; }
+  $("name").classList.remove("err");
+  const addr = $("addr").value.trim(), note = $("note").value.trim();
+  const out = ["Halo Camellia Coffee!", "", `*Nama:* ${name}`];
+  if(addr) out.push(`*Alamat:* ${addr}`);
+  out.push("", "*Pesanan:*");
+  lines().forEach(l=>out.push(`• ${l.item.name} (${l.t}) x${l.q} — ${rp(l.item.price*l.q)}`));
+  out.push("", `*Total: ${rp(total())}*`);
+  if(note) out.push("", `*Catatan:* ${note}`);
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(out.join("\n"))}`,"_blank");
+  cart={}; openSheet(false); refresh();
+};
+$("name").oninput = () => $("name").classList.remove("err");
 
-function cartKey(id, temp) { return id + "_" + temp; }
-
-function getItemQty(id, temp) {
-  const k = cartKey(id, temp);
-  return cart[k] ? cart[k].qty : 0;
-}
-
-function getTotalQtyForItem(id) {
-  return (getItemQty(id, "Hot") + getItemQty(id, "Ice"));
-}
-
-function changeQty(id, temp, delta, e) {
-  e.stopPropagation();
-  const item = menu.find(m => m.id === id);
-  const k = cartKey(id, temp);
-  if (!cart[k] && delta > 0) {
-    cart[k] = { item, qty: 1, temp };
-  } else if (cart[k]) {
-    cart[k].qty += delta;
-    if (cart[k].qty <= 0) delete cart[k];
-  }
-  renderMenu();
-  renderCart();
-}
-
-function renderMenu() {
-  const container = document.getElementById("menuContainer");
-  const items = menu.filter(m => m.cat === activeTab);
-  container.innerHTML = `<h2 class="section-title">${catLabels[activeTab]}</h2><div class="menu-grid" id="grid"></div>`;
-  const grid = document.getElementById("grid");
-
-  items.forEach(item => {
-    const totalQty = getTotalQtyForItem(item.id);
-    const card = document.createElement("div");
-    card.className = "menu-card" + (totalQty > 0 ? " selected" : "");
-
-    let tempBadge = item.temp === "hot" ? "🔥 Hot" : item.temp === "ice" ? "🧊 Ice" : "🔥 Hot / 🧊 Ice";
-
-    let tempRowHtml = "";
-    if (item.temp === "both") {
-      const qH = getItemQty(item.id, "Hot");
-      const qI = getItemQty(item.id, "Ice");
-      tempRowHtml = `
-        <div class="temp-row">
-          <div class="temp-block ${qH > 0 ? "active-hot" : ""}">
-            <div class="temp-label">🔥 Hot</div>
-            <div class="temp-qty">
-              ${qH > 0 ? `<button class="temp-btn-sm" onclick="changeQty(${item.id},'Hot',-1,event)">−</button>` : ""}
-              ${qH > 0 ? `<span class="temp-qty-num">${qH}</span>` : ""}
-              <button class="temp-btn-sm add" onclick="changeQty(${item.id},'Hot',1,event)">+</button>
-            </div>
-          </div>
-          <div class="temp-block ${qI > 0 ? "active-ice" : ""}">
-            <div class="temp-label">🧊 Ice</div>
-            <div class="temp-qty">
-              ${qI > 0 ? `<button class="temp-btn-sm" onclick="changeQty(${item.id},'Ice',-1,event)">−</button>` : ""}
-              ${qI > 0 ? `<span class="temp-qty-num">${qI}</span>` : ""}
-              <button class="temp-btn-sm add" onclick="changeQty(${item.id},'Ice',1,event)">+</button>
-            </div>
-          </div>
-        </div>`;
-    } else {
-      // fixed temp item
-      const fixedTemp = item.temp === "hot" ? "Hot" : "Ice";
-      const q = getItemQty(item.id, fixedTemp);
-      tempRowHtml = `
-        <div class="temp-row" style="justify-content:flex-end;border-top:none;margin-top:4px;padding-top:0;">
-        </div>`;
-      // for fixed temp we show qty in right column
-      card.innerHTML = `
-        <div class="menu-icon">${item.icon}</div>
-        <div class="menu-info">
-          <div class="menu-name">${item.name}</div>
-          <div class="menu-sub"><span class="badge">${tempBadge}</span></div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-          <div class="menu-price">${formatRp(item.price)}</div>
-          <div class="qty-ctrl">
-            ${q > 0 ? `<button class="qty-btn minus" onclick="changeQty(${item.id},'${fixedTemp}',-1,event)">−</button><span class="qty-num">${q}</span>` : ""}
-            <button class="qty-btn plus" onclick="changeQty(${item.id},'${fixedTemp}',1,event)">+</button>
-          </div>
-        </div>`;
-      grid.appendChild(card);
-      return;
-    }
-
-    card.innerHTML = `
-      <div style="display:flex;gap:14px;align-items:flex-start;width:100%;">
-        <div class="menu-icon">${item.icon}</div>
-        <div class="menu-info" style="flex:1;min-width:0;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div class="menu-name">${item.name}</div>
-            <div class="menu-price" style="flex-shrink:0;">${formatRp(item.price)}</div>
-          </div>
-          <div class="menu-sub"><span class="badge">${tempBadge}</span></div>
-          ${tempRowHtml}
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
-}
-
-function renderCart() {
-  const cartContent = document.getElementById("cartContent");
-  const keys = Object.keys(cart);
-
-  if (keys.length === 0) {
-    cartContent.innerHTML = `<p class="cart-empty">🛒 Belum ada pesanan. Pilih menu dulu yuk!</p>`;
-    return;
-  }
-
-  const total = keys.reduce((s, k) => s + cart[k].item.price * cart[k].qty, 0);
-  const totalQty = keys.reduce((s, k) => s + cart[k].qty, 0);
-
-  cartContent.innerHTML = `
-    <div class="cart-summary">
-      <div class="cart-count">🛒 <span>${totalQty}</span> item dipilih</div>
-      <div class="cart-total">${formatRp(total)}</div>
-    </div>
-    <textarea class="note-input" id="orderNote" rows="1" placeholder="📝 Catatan pesanan (opsional)..."></textarea>
-    <button class="order-btn" onclick="sendOrder()">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      Pesan via WhatsApp
-    </button>
-  `;
-}
-
-function sendOrder() {
-  const name = document.getElementById("customerName").value.trim();
-  if (!name) {
-    showToast("⚠️ Isi nama kamu dulu ya!");
-    document.getElementById("customerName").focus();
-    return;
-  }
-
-  const keys = Object.keys(cart);
-  if (keys.length === 0) return;
-
-  const address = document.getElementById("customerAddress")?.value?.trim() || "";
-  const note = document.getElementById("orderNote")?.value?.trim() || "";
-  const total = keys.reduce((s, k) => s + cart[k].item.price * cart[k].qty, 0);
-
-  let lines = ["Halo Camellia Coffee! ☕\n"];
-  lines.push(`*Nama:* ${name}`);
-  if (address) lines.push(`*Alamat:* ${address}`);
-  lines.push("\n*Pesanan:*");
-  keys.forEach(k => {
-    const { item, qty, temp } = cart[k];
-    lines.push(`• ${item.name} (${temp}) x${qty} — ${formatRp(item.price * qty)}`);
-  });
-  lines.push(`\n*Total: ${formatRp(total)}*`);
-  if (note) lines.push(`\n*Catatan:* ${note}`);
-
-  const msg = encodeURIComponent(lines.join("\n"));
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-
-  showToast("✅ Pesanan dikirim ke WhatsApp!");
-  cart = {};
-  renderMenu();
-  renderCart();
-}
-
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2500);
-}
-
-renderMenu();
-renderCart();
+renderChips(); refresh();
 </script>
 </body>
 </html>
